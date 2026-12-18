@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Design tokens ───────────────────────── */
+@theme {
+  --color-ink: #17191b;          /* primary background */
+  --color-ink-2: #222629;        /* secondary background */
+  --color-ink-3: #2b3034;        /* dark surface */
+  --color-gold: #c5a46d;         /* premium gold */
+  --color-gold-light: #e0c79c;   /* light gold */
+  --color-ivory: #f4f0e8;        /* warm ivory */
+  --color-muted: #a7a7a3;        /* muted text */
+  --color-line: #383b3e;         /* border on dark */
+  --color-line-light: #e2dccf;   /* border on ivory */
+  --color-stone: #6b6a66;        /* body text on ivory */
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --breakpoint-xs: 30rem;
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-ink font-sans text-ivory antialiased;
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ───────────────────────── Utilities ───────────────────────── */
+@utility container-luxe {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+@utility text-gold-gradient {
+  background: linear-gradient(100deg, #b08d55 0%, #e0c79c 45%, #c5a46d 70%, #9d7c47 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Procedural marble backdrop (CSS only — decorative, not a photograph) */
+@utility marble-dark {
+  background-color: #17191b;
+  background-image:
+    radial-gradient(120% 80% at 85% 10%, rgba(197, 164, 109, 0.10), transparent 60%),
+    radial-gradient(90% 60% at 10% 90%, rgba(244, 240, 232, 0.05), transparent 60%),
+    repeating-linear-gradient(118deg, transparent 0 46px, rgba(255, 255, 255, 0.018) 46px 47px, transparent 47px 120px),
+    linear-gradient(180deg, #1b1d20, #17191b);
+}
+
+@utility marble-ivory {
+  background-color: #f4f0e8;
+  background-image:
+    radial-gradient(80% 60% at 90% 0%, rgba(197, 164, 109, 0.12), transparent 60%),
+    radial-gradient(70% 50% at 0% 100%, rgba(255, 255, 255, 0.8), transparent 60%),
+    repeating-linear-gradient(128deg, transparent 0 70px, rgba(120, 110, 95, 0.035) 70px 71px, transparent 71px 160px);
+}
+
+@utility hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+
+@utility grain {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+}
+
+/* Prose for long-form original copy */
+@utility prose-luxe {
+  & p {
+    font-size: 1.0625rem;
+    line-height: 1.85;
+    margin-block: 0 1.35em;
+  }
+  & h3 {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    margin-block: 1.6em 0.6em;
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes kenburns {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+@keyframes scroll-cue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+@keyframes grow {
+  from { width: 0%; }
+  to { width: 100%; }
+}

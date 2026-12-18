@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "marble-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--", "--port", "3210"],
+      "cwd": "/Users/pramudithabandara/Desktop/marble",
+      "port": 3210
+    }
+  ]
+}
